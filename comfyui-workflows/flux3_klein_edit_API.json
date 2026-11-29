@@ -1,0 +1,329 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "flux3Klein_kleinBase_txt_3299228.safetensors",
+      "type": "flux3",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "13": {
+    "inputs": {
+      "strength": 1,
+      "model": [
+        "34",
+        0
+      ]
+    },
+    "class_type": "DifferentialDiffusion"
+  },
+  "14": {
+    "inputs": {
+      "image": ""
+    },
+    "class_type": "ETN_LoadImageBase64"
+  },
+  "15": {
+    "inputs": {
+      "mask": ""
+    },
+    "class_type": "ETN_LoadMaskBase64"
+  },
+  "16": {
+    "inputs": {
+      "grow": 41,
+      "blur": 74,
+      "blur_type": "linear",
+      "mask": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "INPAINT_ExpandMask"
+  },
+  "17": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "34",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "18": {
+    "inputs": {
+      "pixels": [
+        "14",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "19": {
+    "inputs": {
+      "conditioning": [
+        "100",
+        0
+      ],
+      "latent": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent"
+  },
+  "20": {
+    "inputs": {
+      "conditioning": [
+        "19",
+        0
+      ],
+      "latent": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent"
+  },
+  "21": {
+    "inputs": {
+      "samples": [
+        "18",
+        0
+      ],
+      "mask": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "SetLatentNoiseMask"
+  },
+  "22": {
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "conditioning": [
+        "20",
+        0
+      ]
+    },
+    "class_type": "BasicGuider"
+  },
+  "23": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 15,
+      "denoise": 1,
+      "model": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler"
+  },
+  "24": {
+    "inputs": {
+      "noise_seed": 699996981
+    },
+    "class_type": "RandomNoise"
+  },
+  "25": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect"
+  },
+  "26": {
+    "inputs": {
+      "noise": [
+        "24",
+        0
+      ],
+      "guider": [
+        "22",
+        0
+      ],
+      "sampler": [
+        "25",
+        0
+      ],
+      "sigmas": [
+        "23",
+        0
+      ],
+      "latent_image": [
+        "21",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced"
+  },
+  "27": {
+    "inputs": {
+      "samples": [
+        "26",
+        1
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "28": {
+    "inputs": {
+      "strength": 1,
+      "target": [
+        "27",
+        0
+      ],
+      "reference": [
+        "14",
+        0
+      ],
+      "exclude_mask": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "INPAINT_ColorMatch"
+  },
+  "29": {
+    "inputs": {
+      "value": 0,
+      "mask": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "ThresholdMask"
+  },
+  "30": {
+    "inputs": {
+      "shrink": 12,
+      "blur": 25,
+      "blur_type": "gaussian",
+      "mask": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "INPAINT_ShrinkMask"
+  },
+  "31": {
+    "inputs": {
+      "image": [
+        "28",
+        0
+      ],
+      "mask": [
+        "30",
+        0
+      ]
+    },
+    "class_type": "ETN_ApplyMaskToImage"
+  },
+  "32": {
+    "inputs": {
+      "images": [
+        "31",
+        0
+      ]
+    },
+    "class_type": "PreviewImage"
+  },
+  "35": {
+    "inputs": {
+      "pixels": [
+        "36",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "36": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "area",
+      "megapixels": 1,
+      "resolution_steps": 1,
+      "image": [
+        "40",
+        0
+      ]
+    }
+  },
+  "40": {
+    "inputs": {
+      "image": ""
+    },
+    "class_type": "ETN_LoadImageBase64"
+  },
+  "100": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "17",
+        0
+      ],
+      "guidance": 3.5
+    }
+  },
+  "33": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "lora_name": "klein\\edit\\lenovo_flux_klein9b.safetensors",
+      "strength_model": 1,
+      "strength_clip": 1
+    }
+  },
+  "34": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "33",
+        0
+      ],
+      "clip": [
+        "33",
+        1
+      ],
+      "lora_name": "klein\\edit\\Flux2-Klein-9B-consistency-V2.safetensors",
+      "strength_model": 1,
+      "strength_clip": 1
+    }
+  }
+}
